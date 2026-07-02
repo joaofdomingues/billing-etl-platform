@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from billing_etl.application.use_cases.run_etl import RunIncrementalETLUseCase
 from billing_etl.infrastructure.config.settings import get_settings
 from billing_etl.infrastructure.etl.incremental_loader import IncrementalETLLoader
-from billing_etl.presentation.api.main import get_db
+from billing_etl.presentation.api.dependencies import get_db
 
 router = APIRouter()
 

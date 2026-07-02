@@ -8,7 +8,7 @@ from billing_etl.domain.entities.customer import Customer
 from billing_etl.infrastructure.repositories.sqlalchemy_customer_repository import (
     SQLAlchemyCustomerRepository,
 )
-from billing_etl.presentation.api.main import get_db
+from billing_etl.presentation.api.dependencies import get_db
 
 router = APIRouter()
 

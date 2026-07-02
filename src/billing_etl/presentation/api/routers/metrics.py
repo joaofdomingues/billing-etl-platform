@@ -10,7 +10,7 @@ from billing_etl.infrastructure.repositories.sqlalchemy_customer_repository impo
 from billing_etl.infrastructure.repositories.sqlalchemy_subscription_repository import (
     SQLAlchemySubscriptionRepository,
 )
-from billing_etl.presentation.api.main import get_db
+from billing_etl.presentation.api.dependencies import get_db
 
 router = APIRouter()
 

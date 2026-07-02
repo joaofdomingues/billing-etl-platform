@@ -8,8 +8,8 @@ from loguru import logger
 from sqlalchemy.orm import Session
 
 from billing_etl.infrastructure.config.settings import get_settings
-from billing_etl.infrastructure.database.session import get_session_factory
 from billing_etl.infrastructure.logging.setup import configure_logging
+from billing_etl.presentation.api.dependencies import get_db
 from billing_etl.presentation.api.routers import customers, etl, generation, health, metrics
 
 
@@ -59,18 +59,6 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
-
-
-def get_db() -> Generator[Session, None, None]:
-    session = get_session_factory()()
-    try:
-        yield session
-        session.commit()
-    except Exception:
-        session.rollback()
-        raise
-    finally:
-        session.close()
 
 
 def run() -> None:

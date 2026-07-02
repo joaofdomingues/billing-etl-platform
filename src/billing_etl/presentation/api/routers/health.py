@@ -6,7 +6,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from billing_etl.infrastructure.config.settings import get_settings
-from billing_etl.presentation.api.main import get_db
+from billing_etl.presentation.api.dependencies import get_db
 
 router = APIRouter()
 
